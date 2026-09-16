@@ -8,8 +8,8 @@ that asks the agent to choose the engineering steps, plus routes for features,
 bugs, and ML experiments.
 
 The Codex collection includes selected Matt Pocock skills and an explicit-only
-Humanizer RU. See [sources and local adaptations](codex/SOURCES.md) before
-updating vendored skills.
+Humanizer RU, plus a reproducible ML experiment protocol. See
+[sources and local adaptations](codex/SOURCES.md) before updating vendored skills.
 
 ## Layout
 
@@ -22,9 +22,10 @@ codex/
 └── skills/
 ```
 
-Keep shared behavior aligned across both skill trees. Put Claude-specific
-frontmatter and Agent tool instructions under `claude/`. Put Codex-compatible
-frontmatter and subagent instructions under `codex/`.
+Put Claude-specific frontmatter and Agent tool instructions under `claude/`.
+Put Codex-compatible frontmatter and workflow adaptations under `codex/`.
+Record intentional differences in `codex/SOURCES.md`; updating one host's
+instructions does not automatically update the other host's collection.
 
 ## Install for Claude Code
 

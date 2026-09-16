@@ -2,7 +2,9 @@
 
 How the engineering skills should consume this repo's domain documentation when exploring the codebase.
 
-## Before exploring, read these
+## Read the documents needed for this task
+
+Read the relevant glossary when behavior or terminology is unclear, and ADRs when changing a documented design decision. A spelling fix does not require a domain-document pass. Prefer the project’s established paths; the following are defaults.
 
 - **`CONTEXT.md`** at the repo root, or
 - **`CONTEXT-MAP.md`** at the repo root if it exists: it points at one `CONTEXT.md` per context. Read each one relevant to the topic.

@@ -1,23 +1,27 @@
 ---
 name: no-comments
-description: "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. Use before opening a PR, before pushing, or when asked to clean up comments or docstrings."
+description: Remove stale or redundant comments when requested, or when changed comments obscure the code's behavior.
 ---
 
-# No comments
+# Review comments in scope
 
-Spawn Comment Sicko. Act on accepted findings.
+Inspect the requested files or relevant changed comments. This is an optional
+cleanup pass, not a required stage before every commit, push, or PR.
 
-Authoring agents defend comments. Defer to Comment Sicko's fresh perspective.
+Remove dead code and prose that only narrates an obvious implementation. Keep
+useful explanations of intent, domain assumptions, numerical reasoning,
+compatibility constraints, and required license or tool directives. Confirm that
+a claim is stale before deleting it; uncertainty alone is not evidence.
 
-## Scope
+A small diff can be reviewed directly. For a substantial independent pass, a
+permitted subagent can load $comment-sicko and report findings in the given scope.
+It must not edit the code or delegate again. Inspect its evidence before applying
+accepted changes.
 
-Use the caller's files or diff. Otherwise use the current diff against the base branch, default `main`, including the working tree.
+Do not remove a suppression or constraint comment until the underlying issue is
+resolved or the directive is demonstrably obsolete. Inspect history or callers
+when needed to establish that. An architectural concern discovered here can be
+reported separately; comment cleanup does not authorize an unrelated redesign.
 
-## Steps
-
-1. Spawn a Codex subagent and tell it to load and follow `$comment-sicko`. Pass the scope. Let the skill supply its rules.
-2. Inspect its report and diff. Reject application-code edits, scope escapes, exception-protected deletions, misstated `MUST KILL` reasons, and flags that treat kept intentional code as guilty. Reshape flags on our-code surprises stay actionable. Do not restore those comments. A keep survives only with proof it is about something we cannot change. Audit missed scoped lint and type-checker suppressions (`# noqa`, `# type: ignore`, `# pragma: no cover`, `eslint-disable`, `@ts-ignore`). Correctness or safety suppressions stay actionable `MUST KILL`s. Restore deletions only with exact exceptions and scoped proof. Before accepting thin `IMPORTANT` or `do not remove` kills or keeps, read the symbol's callers and its `git log -S` history. If a kill is ambiguous, do not restore. If a keep is refuted or still ambiguous, delete it. Revert and rerun one rejected report with the failure named. Reject a second, report it open, and fail `/no-comments`.
-3. Fix trivial accepted flags directly by deleting a dead path, dropping a parameter, or using the real API. If any fix needs a new shape, sketch the types and signatures first, for the accepted set and surrounding code. Stop at the sketch. Step 4 implements.
-4. Implement the smallest root-cause fix in scope. Remove every named workaround. If the root cause is out of scope, land the smallest in-scope fix and report the rest open. Fix real causes, redesign as if the requirement had always existed, never bolt on symptom guards. That does not authorize widening the scope or fixing instances outside it.
-5. Constraint comments say `do not remove`, `do not change wording`, or `talk to X before changing`. Leave keeps about things we cannot change. Offer the cheapest in-scope type, runtime, test, or CI lint. Wait for interactive approval. Unattended runs require caller pre-approval. If approved, encode then delete. Otherwise delete, report the constraint open, and sketch out-of-scope work.
-6. Report the deletion count, restored comments, reruns, shape sketch, fixes, encoding offers, encodings, unenforced constraints, and other open work.
+Apply authorized, supported edits and run checks affected by directive changes.
+Report material deletions, retained unresolved constraints, and any follow-up.

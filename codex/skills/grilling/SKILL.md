@@ -1,28 +1,28 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: Clarify an ambiguous plan or stress-test a proposed decision before implementation.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+# Clarify the decision
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Establish the intended outcome, meaningful constraints, and evidence of success.
+Read relevant code and existing decisions before asking questions whose answers
+are available there. Gather a small fact directly; delegate a bounded independent
+investigation only when it usefully overlaps other work.
 
-Format a round like so:
+Choose routine implementation details yourself and explain consequential choices
+through observable behavior. Ask the user about unresolved goals, behavior,
+material tradeoffs, or authority that the repository cannot establish. Offer a
+recommended answer with a reason. Reuse answers and authorization already given.
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+Ask the smallest useful batch of questions. Continue independent work while a
+blocking answer is pending. If the user explicitly requests an exhaustive
+interview, explore more branches; otherwise stop when remaining uncertainty no
+longer changes the next step. Do not require the user to choose classes, patterns,
+or test seams that you can responsibly select from the code.
 
-➡️ <your recommended answer>
-
----
-
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
-```
-
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
-
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Record the chosen direction, assumptions, acceptance criteria, and unresolved
+material decisions. Use $domain-modeling only when terminology or durable design
+records need changing. If implementation is authorized, continue into it once
+blocking decisions are settled. If the request is planning-only, deliver the
+plan without adding an extra confirmation round.

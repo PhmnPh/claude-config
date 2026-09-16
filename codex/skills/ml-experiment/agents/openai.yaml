@@ -1,0 +1,3 @@
+interface:
+  display_name: "ML Experiment"
+  short_description: "Plan and assess reproducible ML comparisons"

@@ -2,9 +2,16 @@
 
 ## Personal skills
 
-The existing `comment-sicko`, `no-comments`, `technical-writing`,
-`thermo-nuclear-code-quality-review`, and `unslop` skills are retained unchanged.
-The Claude skill tree is unchanged by this addition.
+`thermo-nuclear-code-quality-review` is retained unchanged for explicitly requested
+strict audits. `no-comments` and `comment-sicko` now provide evidence-based,
+optional comment cleanup; they preserve useful explanations and live directives.
+`unslop` applies to actual style-editing work rather than every answer.
+`technical-writing` keeps a short entrypoint and loads its detailed guide only
+for substantial writing tasks. The Claude skill tree is unchanged.
+
+The new personal `ml-experiment` skill captures the baseline, split, leakage,
+budget, reproducibility, and decision rules for ML comparisons. It distinguishes
+protocol preparation, authorized execution, and analysis of existing runs.
 
 ## Matt Pocock
 
@@ -42,27 +49,46 @@ remains explicit-only for those skills.
 
 Local workflow adaptations:
 
-- `implement` records the starting commit and working-tree state, reviews the
-  complete task before committing, and respects the user's commit authorization.
-- `code-review` supports working-tree review, including relevant untracked files,
-  and accepts a local spec or agreed conversational criteria without requiring
-  an issue-tracker configuration. Committed-branch review remains available.
-- The short wrappers `grill-me` and `grill-with-docs` load their dependent skill
-  instructions directly when the host has no Skill tool.
-- `to-spec` and `to-tickets` accept explicit local destinations and optional
-  triage vocabulary. The selected set does not include `triage`, so setup omits
-  that vocabulary. Missing labels must not cause a setup loop or new tracker
-  labels to be created implicitly.
+- `implement` records the starting commit, preserves unrelated changes, and
+  continues through relevant checks and fixes within the authorized scope.
+- `code-review` includes relevant untracked files in working-tree review. It
+  accepts local specs or conversational criteria, sizes review effort to the
+  change, and loads Git-scope and design references when needed.
+- `tdd` preserves failing-test-before-fix behavior. The agent chooses routine
+  test boundaries and asks only when intended behavior or a material design
+  choice is unresolved. `grilling` uses the same division of responsibility.
+- `diagnosing-bugs` supports local reproduction, remote artifacts, and measured
+  performance investigations. Missing remote access limits confirmation without
+  preventing an evidence-based diagnosis.
+- `research` handles small lookups directly and delegates bounded independent
+  work only when useful and permitted. Workers do not redelegate recursively.
+- Architecture exploration and design-it-twice comparisons follow the same
+  delegation limits; small decisions do not require a team of agents.
+- `to-spec` and `to-tickets` use proportionate documentation and existing tracker
+  conventions. Missing triage labels do not create a setup loop. Publication
+  still follows the user's authorization.
+- `setup-matt-pocock-skills` fills missing conventions rather than requiring a new
+  setup for existing documented repositories. Domain documents are read according
+  to the task, not before every edit.
+- `prototype` chooses UI, interactive logic, or a data/feasibility artifact to
+  answer the question. Numerical checks are allowed. Branches, commits, and
+  production promotion are not automatic.
+- `wayfinder` retains a decision map but can resolve multiple unblocked decisions
+  in one session. It remains planning-only unless execution was requested.
+- `grill-me` and `grill-with-docs` read their dependent skills directly when the
+  host has no Skill tool. Design vocabulary follows project terminology rather
+  than requiring the user to adopt new names for familiar concepts.
 
-Some upstream instructions still use `/skill-name` or refer to a Skill tool.
-In Codex, load the named installed `SKILL.md` and its relevant resources; use
-`$skill-name` in user prompts. Tool names in upstream prose do not create tools
-that are absent from the host.
+Some upstream supporting instructions still use `/skill-name` or refer to a Skill
+tool. In Codex, read the named installed `SKILL.md` and its relevant resources;
+use `$skill-name` in prompts. Do not invoke tools absent from the host.
 
-`wayfinder` is retained for separate evaluation. It is not a required stage in
-the workflow guide. No blanket changes were made to TDD, research delegation,
-or the project setup procedure. The guide supplies task-specific constraints
-where needed, including research budgets and local-only planning.
+These adaptations follow the [OpenAI article on skill and prompt design](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra):
+narrow descriptions, conditional references, proportional procedures, and clear
+completion boundaries. They preserve task scope and real authorization limits.
+They are portable workflow choices, not a claim of measured performance across
+models. The [scenario check report](evals/astra-workflow-checks.md) records the
+bounded validation performed for this revision.
 
 ## Humanizer RU
 
@@ -94,4 +120,4 @@ platform. They are separately installed project integrations and are not
 vendored here. The generic ML workflow works without them.
 
 The separate Claude `code-simplifier` plugin is not part of this skill set.
-The existing `no-comments` and `comment-sicko` behavior is preserved.
+Comment cleanup is available on demand; commit and PR operations do not mandate it.

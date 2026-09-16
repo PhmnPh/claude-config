@@ -1,74 +1,34 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: Turn an agreed feature or plan into a proportionate, testable specification at the requested destination.
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+# Write the agreed specification
 
-Use the configured issue tracker when publishing. If publication is requested and the tracker is unknown, use `$setup-matt-pocock-skills` first. An explicit local output path is sufficient for a local draft. Read the triage label vocabulary when configured; its absence does not require setup or block this skill.
+Synthesize the conversation and relevant code. Reuse the project's existing
+specification format and terminology. Resolve implementation details from the
+code; ask only about missing behavior or a material tradeoff that changes the
+spec. Do not repeat an interview whose decisions are already settled.
 
-## Process
+Size the document to the change. A small feature may need a few paragraphs and
+acceptance criteria; a multi-component change may need contracts and a rollout
+plan. User stories are optional and have no target count.
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+Cover the needed parts:
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+- Problem and observable result, with concrete examples.
+- Scope, exclusions, and constraints.
+- Consequential implementation decisions and compatibility requirements.
+- Acceptance criteria and how to verify them.
+- Remaining material decisions or evidence that could change the plan.
 
-Check with the user that these seams match their expectations.
+Choose test boundaries from existing interfaces. Explain significant choices in
+behavioral terms; do not require a separate approval for routine test placement.
+Reference exact files, symbols, or prototype artifacts when they help a reviewer
+find the relevant code, without turning the spec into a line-by-line itinerary.
 
-3. Write the spec using the template below, then publish it to the configured tracker unless the user requested a local draft. Apply the configured ready-for-agent label when one exists. Do not invent or create tracker labels because triage configuration is absent.
-
-<spec-template>
-
-## Problem Statement
-
-The problem that the user is facing, from the user's perspective.
-
-## Solution
-
-The solution to the problem, from the user's perspective.
-
-## User Stories
-
-A LONG, numbered list of user stories. Each user story should be in the format of:
-
-1. As an <actor>, I want a <feature>, so that <benefit>
-
-<user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
-</user-story-example>
-
-This list of user stories should be extremely extensive and cover all aspects of the feature.
-
-## Implementation Decisions
-
-A list of implementation decisions that were made. This can include:
-
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
-
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
-
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
-
-## Testing Decisions
-
-A list of testing decisions that were made. Include:
-
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
-
-## Out of Scope
-
-A description of the things that are out of scope for this spec.
-
-## Further Notes
-
-Any further notes about the feature.
-
-</spec-template>
+Save at the requested local path or the project's usual location. Publish to an
+external tracker only when authorized, following existing tracker instructions.
+Use $setup-matt-pocock-skills only when required conventions cannot be discovered.
+Triage vocabulary is optional; apply only configured labels. Report the saved
+location and any unresolved decision that genuinely blocks implementation.

@@ -1,7 +1,9 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+description: Clarify a plan and record meaningful domain terms or design decisions in project documentation.
 ---
 
-Load and follow $grilling and $domain-modeling. If this host has no Skill tool,
-read each installed SKILL.md and the resources relevant to this task directly.
+Load and follow $grilling. Use $domain-modeling when the discussion changes
+domain terms or durable design decisions; reuse existing documents and create
+records only when there is a meaningful decision to capture. If this host has
+no Skill tool, read the installed SKILL.md and relevant resources directly.

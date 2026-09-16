@@ -5,9 +5,9 @@ description: Test-driven development. Use when the user wants to build features 
 
 # Test-Driven Development
 
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Read the supporting examples only when needed to choose or assess a test.
 
-When exploring the codebase, read `CONTEXT.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+Use existing project terminology. Read domain docs or ADRs when the behavior under test depends on them.
 
 ## What a good test is
 
@@ -19,11 +19,12 @@ See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking g
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+Choose the observable boundary from existing interfaces and acceptance criteria.
+Honor already agreed boundaries. Explain consequential choices, but do not ask
+for approval of routine test placement or require the user to know the term
+"seam". Ask only when expected behavior or a material architectural tradeoff is
+unresolved. Load $codebase-design when an interface itself needs design work.
 
-Ask: "What's the public interface, and which seams should we test?"
-
-When the shape of that interface is itself in question (how deep the module is, where the seam belongs, what the interface should expose), call the Skill tool with "codebase-design" for the vocabulary. It is the shared source of the module, interface, depth, seam, adapter, leverage and locality terms, and it is a reference to consult, not a session to run.
 
 ## Anti-patterns
 
@@ -35,4 +36,6 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Refactor with evidence.** Once green, make an in-scope simplification when it helps, then rerun affected tests. Do not expand into unrelated redesign.
+- **Proportionate verification.** Run relevant checks and repository-required gates. Broaden after failures or evidence of wider impact. Do not repeat unchanged checks or create artificial tests for prose-only edits.
+- **Completion.** Show that the regression test failed for the intended behavior and passed after the change. Distinguish code verification from any unverified remote outcome.

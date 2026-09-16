@@ -1,92 +1,51 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: Review a branch or working-tree change for defects, requirement gaps, and relevant repository standards.
 ---
 
-Two-axis review of committed changes or work in progress against a recorded base:
+# Review the actual change
 
-- **Standards**: does the code conform to this repo's documented coding standards?
-- **Spec**: does the code faithfully implement the originating issue / spec?
+Establish the task's acceptance criteria and review scope. Use supplied specs,
+conversation decisions, or relevant issue references. Read tracker instructions
+only when fetching a tracker item. If no spec exists, review observable behavior
+and report that requirement coverage is limited; ask only if missing intent
+prevents a useful review.
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+For Git changes, follow [scope.md](references/scope.md). Capture the base and HEAD,
+include relevant untracked files in working-tree mode, and report exclusions.
+Do not claim review success from an empty tracked diff. Preserve the distinction
+between existing unrelated work and this task's changes.
 
-Read `docs/agents/issue-tracker.md` when present and tracker access is needed. A local spec or acceptance criteria supplied in the conversation are sufficient without tracker setup.
+Assess two questions:
 
-## Process
+- **Requirements and correctness:** does the change implement the intended
+  behavior, preserve relevant contracts, and handle realistic failure paths?
+- **Standards and maintainability:** does it follow applicable repository rules,
+  and does changed structure introduce a concrete maintenance problem?
 
-### 1. Pin the fixed point
+Prioritize defects and missing behavior. Use [design-smells.md](references/design-smells.md)
+when structural changes warrant a deeper assessment. These are optional
+heuristics, not an obligation to find or remove every named pattern. Avoid
+repeating issues already established by tooling without adding useful context.
 
-Use the base supplied by the user or recorded before implementation. Resolve it to a commit SHA. If neither is available, inspect the branch and propose a base; ask only when the intended scope remains ambiguous. Do not silently use HEAD as the base after implementation has already made commits.
+## Choose review effort
 
-Select and record one scope:
+Review a small coherent change directly. Use independent reviewers when the
+change spans distinct concerns, warrants a fresh perspective, or the user asks,
+and host delegation is available. Give each reviewer the exact snapshot, file
+scope including untracked files, relevant requirements and rules, and a bounded
+question. Reviewers report only and do not recursively delegate. Do not require
+a fixed number of agents or repeat equivalent reviews after no relevant change.
 
-- **Working tree**, for work in progress or pre-commit review: `git diff <base-sha> --` includes tracked committed, staged, and unstaged changes relative to that base. Also enumerate `git ls-files --others --exclude-standard` and read the relevant untracked files. Show the exact in-scope file list; exclude unrelated pre-existing work only when its ownership is established. Do not stage files just to review them.
-- **Committed changes**, when explicitly requested or reviewing a completed branch: resolve `git merge-base <fixed-point> HEAD`, then review `git diff <merge-base-sha> HEAD --`. Report any working-tree changes excluded from this scope.
+## Finish with evidence
 
-Also record the applicable commit list with `git log <base-sha>..HEAD --oneline`. For committed mode, use the resolved merge-base SHA. Record `git status --short` and HEAD so the review has an identifiable snapshot.
+Return actionable findings with paths, consequences, and the supporting rule or
+requirement. Distinguish defects from optional improvements. Identify which of
+the two questions a finding concerns; for a small review a short combined list
+is sufficient. State when no findings were found and name material unverified
+assumptions. Do not equate static review with passing tests or recovered service.
 
-An invalid base fails before delegation. If the tracked diff is empty, check relevant untracked files before concluding there is nothing to review. If tracked and untracked scope are both empty, report that fact instead of claiming a review passed. If files or HEAD change during review, identify and review the new changes before treating the result as current.
-
-### 2. Identify the spec source
-
-Look for the originating spec, in this order:
-
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `docs/agents/issue-tracker.md`.
-2. A path the user passed as an argument, or acceptance criteria explicitly agreed in the conversation.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
-
-### 3. Identify the standards sources
-
-Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
-
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
-
-- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
-- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
-
-Each smell reads *what it is* → *how to fix*; match it against the diff:
-
-- **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
-- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
-- **Feature Envy**: a method that reaches into another object's data more than its own. → move the method onto the data it envies.
-- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
-- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
-- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
-- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
-- **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
-- **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
-- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
-- **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
-- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
-
-### 4. Spawn both sub-agents in parallel
-
-**Standards sub-agent prompt** should include:
-
-- The resolved base SHA, scope, full diff command, commit list, and exact file list, including relevant untracked files to read.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
-
-**Spec sub-agent prompt** should include:
-
-- The resolved base SHA, scope, diff command, commit list, and exact file list, including relevant untracked files to read.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
-
-### 5. Aggregate
-
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
-
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
-
-## Why two axes
-
-A change can pass one axis and fail the other:
-
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
-
-Reporting them separately stops one axis from masking the other.
+If fixes are authorized, address supported findings, run affected checks, and
+review changes made after the inspected snapshot. Otherwise provide the review
+without changing application code. Stop when the requested scope is assessed and
+authorized fixes are verified, or report a concrete blocking uncertainty.
