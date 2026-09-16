@@ -5,7 +5,9 @@
 `thermo-nuclear-code-quality-review` is retained unchanged for explicitly requested
 strict audits. `no-comments` and `comment-sicko` now provide evidence-based,
 optional comment cleanup; they preserve useful explanations and live directives.
-`unslop` applies to actual style-editing work rather than every answer.
+`unslop` applies to every assistant-authored chat response by the user's explicit
+preference, including progress updates and final answers. It also supports
+requested prose editing; chat cleanup does not authorize changing other artifacts.
 `technical-writing` keeps a short entrypoint and loads its detailed guide only
 for substantial writing tasks. The Claude skill tree is unchanged.
 

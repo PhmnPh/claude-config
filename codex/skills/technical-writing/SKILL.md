@@ -19,9 +19,9 @@ through its effect and a concrete example, rather than demanding vocabulary the
 reader does not have. Remove repetition without removing necessary context.
 
 For a substantial document or structural writing review, consult the relevant
-sections of [writing-guide.md](references/writing-guide.md). Use $unslop only
-when the wording needs a separate style edit. Its presence is not a mandatory
-second pass over every artifact.
+sections of [writing-guide.md](references/writing-guide.md). Apply $unslop to
+every user-facing chat response. For document artifacts, use a separate style
+edit when the wording needs it.
 
 Finish when the requested document is accurate, navigable, and sufficient for
 its intended use. Do not expand a short request into a reference manual or
