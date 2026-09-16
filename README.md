@@ -22,10 +22,11 @@ codex/
 └── skills/
 ```
 
-Put Claude-specific frontmatter and Agent tool instructions under `claude/`.
-Put Codex-compatible frontmatter and workflow adaptations under `codex/`.
-Record intentional differences in `codex/SOURCES.md`; updating one host's
-instructions does not automatically update the other host's collection.
+Both trees carry the same skill set. Put Claude-specific frontmatter and Agent
+tool instructions under `claude/`. Put Codex-compatible frontmatter and workflow
+adaptations under `codex/`. Record intentional differences in `codex/SOURCES.md`;
+updating one host's instructions does not automatically update the other host's
+collection, so change both when a skill changes.
 
 ## Install for Claude Code
 

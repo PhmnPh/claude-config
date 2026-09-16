@@ -9,7 +9,29 @@ optional comment cleanup; they preserve useful explanations and live directives.
 preference, including progress updates and final answers. It also supports
 requested prose editing; chat cleanup does not authorize changing other artifacts.
 `technical-writing` keeps a short entrypoint and loads its detailed guide only
-for substantial writing tasks. The Claude skill tree is unchanged.
+for substantial writing tasks. The five original Claude skills (`comment-sicko`,
+`no-comments`, `technical-writing`, `thermo-nuclear-code-quality-review`,
+`unslop`) keep their Claude-specific wording; the Codex rewrites of those five
+are not ported back.
+
+## Claude copies of the Codex-only skills
+
+Synced on 2026-09-16. Every other skill under `codex/skills/` has a copy under
+`claude/skills/` built from the Codex text with these changes:
+
+- `agents/openai.yaml` is dropped. Where it set
+  `policy.allow_implicit_invocation: false`, the Claude copy sets
+  `disable-model-invocation: true` in `SKILL.md` frontmatter. `handoff` also
+  carries the upstream `argument-hint`.
+- `$skill-name` references become `call the Skill tool with "skill-name"`.
+  References to the user-invoked `setup-matt-pocock-skills` become "tell the
+  user to run `/setup-matt-pocock-skills`". Clauses about hosts without a Skill
+  tool are removed.
+- `setup-matt-pocock-skills` edits `CLAUDE.md` instead of `AGENTS.md`.
+- `humanizer-ru` is invoked as `/humanizer-ru`.
+
+The skill bodies are otherwise identical, so a change to one copy should be
+mirrored in the other.
 
 The new personal `ml-experiment` skill captures the baseline, split, leakage,
 budget, reproducibility, and decision rules for ML comparisons. It distinguishes
