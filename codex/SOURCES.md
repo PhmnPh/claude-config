@@ -23,6 +23,15 @@ Snapshot: `959a8e9f1edc3adbe2f7e3054bb6fbefa6696260`, checked on 2026-09-16.
 Each copied skill includes the upstream MIT license. Supporting references,
 templates, and scripts are included with their skill.
 
+Release audit on 2026-09-16: this snapshot matches upstream `main` and is 44 commits
+after [v1.2.3](https://github.com/mattpocock/skills/releases/tag/v1.2.3), whose commit
+is `6acc160e4e0cd062dbbbd7a1b26ae92855edf07e` (released 2026-08-06).
+All upstream files for the 17 selected skills are present; differences are the
+local adaptations described below. The release's portable subagent instructions
+and HITL credential warning were retained. Its diagnostic redaction rule had
+been lost during the local rewrite and was restored during this audit. The
+release's `wizard` changes do not apply because that skill is not selected.
+
 The selected directories are:
 
 - `code-review`

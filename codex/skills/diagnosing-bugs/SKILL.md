@@ -10,6 +10,16 @@ Inspect the relevant code and available evidence before choosing a diagnostic
 method. Separate observations from hypotheses and test the most informative
 prediction next; do not manufacture a fixed number of competing explanations.
 
+## Redact diagnostic evidence
+
+Before displaying commands, outputs, or artifact excerpts, replace secrets with
+`<REDACTED>`. Keep credentials in environment variables rather than embedding
+their values in commands or scripts; do not expose them through shell tracing.
+Logs and captured requests can contain auth headers, cookies, and tokens: show
+only the lines needed to support the diagnosis, with sensitive values removed.
+If evidence is missing, request a redacted artifact or a specific safe observation.
+In the HITL script, `capture` echoes observations; signing in stays a user `step`.
+
 ## Choose the available evidence path
 
 - **Local reproduction:** use the smallest relevant existing test or command.
