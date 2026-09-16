@@ -2,6 +2,15 @@
 
 Personal skills for Claude Code and Codex.
 
+For development and ML work, start with the Russian
+[workflow and prompt templates](codex/WORKFLOW.md). It includes a starting prompt
+that asks the agent to choose the engineering steps, plus routes for features,
+bugs, and ML experiments.
+
+The Codex collection includes selected Matt Pocock skills and an explicit-only
+Humanizer RU. See [sources and local adaptations](codex/SOURCES.md) before
+updating vendored skills.
+
 ## Layout
 
 ```text
@@ -34,13 +43,25 @@ done
 
 ## Install for Codex
 
-Link each Codex skill into `~/.codex/skills`.
+Link each Codex skill into `~/.codex/skills`, the user skill directory used by
+this setup. Run these commands from this repository. Existing installations
+are moved to a timestamped backup before linking.
 
 ```bash
 mkdir -p ~/.codex/skills
+skill_backup="$HOME/.codex/skill-backups/$(date +%Y%m%d-%H%M%S)-$$"
+mkdir -p "$skill_backup"
 for directory in "$PWD"/codex/skills/*/; do
-  ln -sfn "$directory" ~/.codex/skills/"$(basename "$directory")"
+  skill_target="$HOME/.codex/skills/$(basename "$directory")"
+  if [ -e "$skill_target" ] || [ -L "$skill_target" ]; then
+    mv "$skill_target" "$skill_backup/"
+  fi
+  ln -s "${directory%/}" "$skill_target"
 done
 ```
+
+If the original `humanizer-ru@ilyautov-plugins` plugin is installed, disable it
+in Codex when using the standalone copy. Invoke the standalone editor with
+`$humanizer-ru`; ordinary Russian answers do not activate it.
 
 Restart or open a new task after changing installed skills.

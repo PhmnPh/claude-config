@@ -1,0 +1,5 @@
+interface:
+  display_name: "Humanizer RU"
+  short_description: "Правит русский текст только по явному вызову."
+policy:
+  allow_implicit_invocation: false
