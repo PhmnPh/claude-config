@@ -37,6 +37,9 @@ current stage; do not create duplicate documents for already recorded choices.
 - Estimate variation appropriately: multiple seeds or folds where useful, or
   paired intervals with resampling at the independent entity/time-block level.
   A random row bootstrap is not automatically valid for dependent observations.
+- Before trusting a metric, list what else could have produced it: leakage, noise,
+  skipped or failed rows, an undertuned baseline, or a segment too small to
+  matter. Rule each one out with evidence, or report it as open.
 - Inspect relevant error slices, practical effect size, inference cost, latency,
   memory, and operational constraints. Report missing measurements explicitly.
 - Separate observed effects from causal explanations. Avoid a universal winner

@@ -5,6 +5,11 @@ name; neither agent starts them on its own.
 
 | Skill | Claude Code | Codex |
 |---|---|---|
+| Name the real problem behind a vague one | `/reframe` | `$reframe` |
+| Turn a task into a deeper, testable request | `/sharpen` | `$sharpen` |
+| Understand a codebase | `/teach` | `$teach` |
+| Understand math and ML | `/teach-math` | `$teach-math` |
+| See where a project stands, log decisions | `/recall` | `$recall` |
 | Bounded research with cited notes | `/research` | `$research` |
 | Reproducible ML model comparison | `/ml-experiment` | `$ml-experiment` |
 | Editing Russian text | `/humanizer-ru` | `$humanizer-ru` |

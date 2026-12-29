@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Turn a task into a deeper, testable request"
+policy:
+  allow_implicit_invocation: false

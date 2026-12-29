@@ -19,6 +19,21 @@ upstream MIT license is included.
 Local adaptation: small lookups are handled directly, and bounded independent
 work is delegated only when useful and permitted. Workers do not redelegate.
 
+## pstack
+
+Source: [backnotprop/pstack](https://github.com/backnotprop/pstack), a mirror of
+`cursor/plugins/pstack`, commit `d15665c4fc8429eb8d2a365e9f669aad5217ec65`, checked on 2026-12-29. The
+upstream MIT license is included with each skill.
+
+- `reframe`: adds the cheapest check that would confirm or rule out the diagnosis.
+- `sharpen`: returns the prompt without starting the task.
+- `teach`: covers codebases and folds in upstream `how` and `why`.
+- `teach-math`: new, built on the teaching rules in `teach`.
+- `recall`: merges upstream `recall` with the decision log from
+  `show-me-your-work`; reads ML research records and runs without subagents.
+- `ml-experiment` takes its check on alternative explanations for a metric from
+  `principle-explain-the-number`.
+
 ## Humanizer RU
 
 Source: [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru/tree/7fed91f99700a937b82e0c32094872ba8a5843da).

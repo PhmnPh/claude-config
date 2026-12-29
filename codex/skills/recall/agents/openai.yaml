@@ -1,0 +1,5 @@
+interface:
+  display_name: "Recall"
+  short_description: "Where a project stands, and its decision log"
+policy:
+  allow_implicit_invocation: false
