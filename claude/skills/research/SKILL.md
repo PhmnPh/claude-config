@@ -1,6 +1,7 @@
 ---
 name: research
 description: Investigate a specific technical question using primary sources and save a cited research note.
+disable-model-invocation: true
 ---
 
 # Research a bounded question

@@ -1,6 +1,7 @@
 ---
 name: ml-experiment
 description: Plan, run, or assess an ML model comparison with a reproducible baseline, valid split, and bounded compute budget.
+disable-model-invocation: true
 ---
 
 # Answer an ML hypothesis
@@ -16,7 +17,7 @@ project evidence. Explain material tradeoffs and ask only for missing goals,
 permissions, or resource limits that affect the experiment. A local smoke check
 within existing authorization does not require another approval round.
 
-For execution, first check data and calculations on a small sample. Call the Skill tool with "tdd" for
+For execution, first check data and calculations on a small sample. Write a failing test first for
 changes to preprocessing, metrics, or other code behavior; numerical assertions
 need independent expected values. Tests of code do not establish model quality.
 Record dataset/split identity, code revision and uncommitted changes, parameters,
